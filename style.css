@@ -212,3 +212,14 @@ img.receipt-poster[data-failed]{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){[aria-busy=true] .skeleton-shape,[aria-busy=true] .skeleton-card .poster{animation:roxy-loading-pulse 1.7s ease-in-out infinite}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skeleton-shape,.skeleton-card .poster{animation:none!important}}
 noscript .notice{margin:12px auto;max-width:1100px}
+
+/* Optional, explicit concession upgrades; never cover checkout controls. */
+.smart-offers{display:grid;gap:8px;margin:12px 0;padding:12px;border:1px solid #795a39;border-radius:14px;background:#2c2119}
+.smart-offer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #6b4d38}
+.smart-offer strong{font-size:.92rem}.smart-offer p{font-size:.8rem;margin:3px 0;color:var(--muted)}.smart-offer span{font-weight:700;color:#f5d29c;white-space:nowrap}.smart-offer .btn{min-height:44px;white-space:nowrap;min-width:92px;padding:8px 10px}.type-price{display:block;font-size:12px;font-weight:600;white-space:nowrap}
+@media (max-width:340px){.smart-offer{grid-template-columns:1fr}.smart-offer .btn{width:100%}.type-price{font-size:12px}}
+.offer-added{font-size:12px;color:#ecc997;font-weight:700;white-space:nowrap}
+.nowrap-money{white-space:nowrap}
+.receipt-products{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.receipt-products li{display:flex;justify-content:space-between;gap:8px;font-size:.85rem}
+.receipt-products strong{white-space:nowrap}

@@ -7,3 +7,6 @@ A demonstração é independente do ChatGPT. Os filmes, horários, poltronas, pr
 Fluxo: localizar filme → horário → escolher poltrona(s) → reservar ficticiamente → Pix de demonstração → simular aprovação → recibo sem valor comercial. O conteúdo é apenas para apresentar o conceito ao dono do cinema; infraestrutura e regras de produção exigem escopo próprio e aprovação do responsável.
 
 O arquivo qrcode.js é o QR Code Generator for JavaScript, de Kazuhiko Arase, licença MIT (aviso preservado no arquivo).
+
+### Exemplo comercial
+Somente demonstração: taxa fixa de R$ 2,00 por ingresso, mostrada desde a programação e discriminada no pedido/recibo. Ofertas opcionais: upgrade de uma pipoca do Combo Solo por R$ 2,00 e um chocolate por R$ 5,00 (referência fictícia R$ 7,00), condicionadas a um combo elegível. Remover o combo elimina oferta incompatível; não há pré-seleção. Nenhuma cobrança, preço, política ou estoque real é afirmado.
