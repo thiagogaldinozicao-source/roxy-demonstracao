@@ -15,7 +15,8 @@ const ticketTypes={inteira:['Inteira',3200],meia:['Meia',1600],clube:['Clube',28
 const days=Array.from({length:14},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return {i,label:i===0?'Hoje':i===1?'Amanhã':d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''),short:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),date:d.toLocaleDateString('pt-BR')}});
 function schedule(f,i){return ['14:00','16:30','19:00','21:30'].slice(i%2,3+i%2).map((time,j)=>({film:f,time,room:'Sala '+(i%2+1),format:j===2?'3D':'2D',language:j===1?'Legendado':'Dublado',id:f.id+'-'+j}));}
 let day=0,tab='now',language='Todos',genre='Todos',format='Todos',query='',book=null,latest=null,timer=null;
-document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)e.target.dataset.ready='true'},true);document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)e.target.dataset.failed='true'},true);
+function markVisualImage(img,state){if(state==='ready'){img.dataset.ready='true';delete img.dataset.failed}else{img.dataset.failed='true';delete img.dataset.ready}const art=img.closest('.combo-art,.combo-thumb,.detail-poster');if(art)art.dataset.imageState=state;}
+document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)markVisualImage(e.target,'ready')},true);document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)markVisualImage(e.target,'failed')},true);
 const image=f=>'<img src="./assets/'+esc(f.id)+'.webp" alt="Arte conceitual de '+esc(f.title||f.name)+'" loading="lazy">';
 function showInfo(title,body){$('info-title').textContent=title;$('info-body').innerHTML=body;$('info').showModal()}
 function sessionButtons(f){const rows=schedule(f,films.indexOf(f)).filter(s=>(language==='Todos'||language===s.language)&&(format==='Todos'||format===s.format));return rows.map(s=>'<button type="button" class="time" data-session="'+s.id+'" aria-label="'+s.time+' · '+s.format+' · '+s.language+' · '+f.title+'">'+s.time+'<small>'+s.format+' · '+s.language+'</small><span class="status-note"><span class="status-room">'+s.room+'</span><span class="status-availability status-abundant"> · Disponível (demo)</span></span></button>').join('')}
@@ -88,4 +89,4 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='genre-filter'
 $('search').addEventListener('input',e=>{query=e.target.value;home()});
 for(const [id,close] of [['menu','menu-close'],['details','detail-close'],['schedule','schedule-close'],['info','info-close']])$(close).onclick=()=>$(id).close();
 window.addEventListener('resize',()=>{$('date-scroll-hint').hidden=tab==='soon'||$('dates').scrollWidth<=$('dates').clientWidth+1});
-home();
+$('combo-grid').setAttribute('aria-busy','false');$('gift-grid').setAttribute('aria-busy','false');home();

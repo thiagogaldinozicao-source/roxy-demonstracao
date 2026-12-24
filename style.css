@@ -182,3 +182,33 @@ body:has(dialog[open]){overflow:hidden}
 .demo-empty{grid-column:1/-1}
 #booking .pix-ticket #copy-pix{background:#8f2530;color:#fff;border-color:#8f2530;text-decoration:none}
 #booking .footer-seat-controls select,#booking .seat-list select{background:#211c1b;color:#fff8ee;border:1px solid #5c4846;border-radius:7px;padding:7px 8px;min-height:44px}
+
+/* Acabamento de carregamento: sem atraso artificial; placeholders apenas enquanto há consulta/arte pendente. */
+.catalog-skeleton{pointer-events:none;min-width:0}
+.catalog-skeleton .skeleton-shape{margin:4px 0}
+.catalog-skeleton .skeleton-title{height:20px;width:72%}
+.catalog-skeleton .skeleton-meta{height:15px;width:90%}
+.catalog-skeleton .skeleton-price{height:20px;width:45%}
+.catalog-skeleton .skeleton-detail{height:44px;width:100%}
+.catalog-skeleton .combo-art{background:#352827}
+.catalog-skeleton.feature{min-height:185px}
+.catalog-load-status{font-size:.875rem;color:var(--muted);margin:8px 0}
+.catalog-load-status[hidden]{display:none}
+.catalog-error-note{grid-column:1/-1;margin:0}
+.combo-art,.combo-thumb,.detail-poster{position:relative;overflow:hidden;background:linear-gradient(145deg,#482529,#201815)}
+.combo-art:not([data-image-state=ready]):has(img)::before,.combo-thumb:not([data-image-state=ready]):has(img)::before,.detail-poster:not(.poster):not([data-image-state=ready]):has(img)::before{content:'Arte ilustrativa';position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:4px;font-size:.75rem;color:#efd4b8}
+.combo-art[data-image-state=failed]:has(img)::before,.detail-poster:not(.poster)[data-image-state=failed]:has(img)::before{content:'Arte indisponível';}
+.combo-thumb:not([data-image-state=ready]):has(img)::before{content:'R';font:700 1.2rem Georgia,serif;color:#f2c695}
+.combo-art img:not([data-ready]),.combo-thumb img:not([data-ready]),.detail-poster:not(.poster) img:not([data-ready]){visibility:hidden}
+.combo-art img[data-failed],.combo-thumb img[data-failed],.detail-poster:not(.poster) img[data-failed]{visibility:hidden}
+img.receipt-poster[data-failed]{visibility:hidden}
+.seat-wrap.zoomed .seat-skeleton-row{grid-template-columns:17px repeat(6,minmax(44px,1fr)) 9px repeat(6,minmax(44px,1fr));gap:4px}
+.seat-wrap.overview .seat-skeleton-row .skeleton-shape{height:22px}
+.seat-list-skeleton{display:grid;gap:10px}
+.seat-list-skeleton .skeleton-choice{height:44px;width:100%}
+.seat-list-skeleton .seat-list-row .skeleton-shape{height:44px}
+.seat-status{font-size:.82rem;margin:4px 0;color:var(--muted);min-height:1.25em}
+@keyframes roxy-loading-pulse{0%,100%{opacity:.78}50%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){[aria-busy=true] .skeleton-shape,[aria-busy=true] .skeleton-card .poster{animation:roxy-loading-pulse 1.7s ease-in-out infinite}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skeleton-shape,.skeleton-card .poster{animation:none!important}}
+noscript .notice{margin:12px auto;max-width:1100px}
