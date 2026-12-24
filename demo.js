@@ -98,7 +98,7 @@ document.addEventListener('click',e=>{
  if(b.id==='seat-zoom'||b.id==='overview-expand'){book.list=false;book.zoom=b.id==='overview-expand'||!book.zoom;renderBook();return}
  if(b.id==='seat-list-toggle'){book.list=!book.list;if(book.focusSeat)book.row=book.focusSeat[0];renderBook();return}
  if(b.id==='suggest-seats'){book.selected={D5:'inteira',D6:'inteira'};book.focusSeat='D5';book.row='D';renderBook();return}if(b.id==='seat-refresh'){renderBook();return}
- if(d.qty){book.combos[d.qty]=Math.max(0,Math.min(10,(book.combos[d.qty]||0)+Number(d.dir)));pruneOffers();renderBook();document.querySelector('[data-qty="'+d.qty+'"][data-dir="'+d.dir+'"]')?.focus({preventScroll:true});return}
+ if(d.qty){book.combos[d.qty]=Math.max(0,Math.min(10,(book.combos[d.qty]||0)+Number(d.dir)));pruneOffers();renderBook();const nextQty=document.querySelector('[data-qty="'+d.qty+'"][data-dir="'+d.dir+'"]:not([disabled])')||document.querySelector('[data-qty="'+d.qty+'"][data-dir="1"]');nextQty?.focus({preventScroll:true});return}
  if(d.offer){const o=offers.find(o=>o.id===d.offer);if(!o||!eligible(o))return;book.offers[o.id]=!accepted(o);renderBook();document.querySelector('[data-offer="'+o.id+'"]')?.focus({preventScroll:true});return}
  if(d.contact){book.contact=d.contact;renderBook();return}
  if(b.id==='sim-approve'){approval();return}if(b.id==='sim-decline'){book.declined=true;renderBook(true);return}if(b.id==='copy-pix'){showInfo('Código fictício','<p class="notice">ROXY-DEMO-SEM-VALOR · Não é uma chave nem código Pix pagável.</p>');return}
